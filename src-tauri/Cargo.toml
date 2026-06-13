@@ -1,0 +1,38 @@
+[package]
+name = "chronosity"
+version = "0.1.0"
+description = "Offline-first, LAN-only peer-to-peer file syncing dashboard"
+authors = ["Chronosity"]
+edition = "2021"
+rust-version = "1.77"
+
+[lib]
+name = "chronosity_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+thiserror = "1"
+dirs = "5"
+uuid = { version = "1", features = ["v4"] }
+notify = "6"
+blake3 = "1"
+walkdir = "2"
+rcgen = "0.13"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+mdns-sd = "0.11"
+rand = "0.8"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true

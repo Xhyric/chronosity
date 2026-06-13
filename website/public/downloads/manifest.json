@@ -1,0 +1,74 @@
+{
+  "version": "0.1.0",
+  "releasedAt": "2026-06-13",
+  "releaseNotes": "Initial public release. LAN discovery, pairing, multi-folder sync, and conflict sidecars.",
+  "platforms": {
+    "windows-x64": {
+      "label": "Windows",
+      "arch": "64-bit",
+      "minOs": "Windows 10+",
+      "primary": {
+        "label": "Installer (.exe)",
+        "url": "/downloads/Chronosity_0.1.0_x64-setup.exe",
+        "filename": "Chronosity_0.1.0_x64-setup.exe"
+      },
+      "alternatives": [
+        {
+          "label": "MSI package",
+          "url": "/downloads/Chronosity_0.1.0_x64_en-US.msi",
+          "filename": "Chronosity_0.1.0_x64_en-US.msi"
+        }
+      ]
+    },
+    "macos-universal": {
+      "label": "macOS",
+      "arch": "Universal",
+      "minOs": "macOS 10.15+",
+      "primary": {
+        "label": "Disk image (.dmg)",
+        "url": "/downloads/Chronosity_0.1.0_universal.dmg",
+        "filename": "Chronosity_0.1.0_universal.dmg"
+      },
+      "alternatives": []
+    },
+    "macos-aarch64": {
+      "label": "macOS",
+      "arch": "Apple Silicon",
+      "minOs": "macOS 10.15+",
+      "primary": {
+        "label": "Disk image (.dmg)",
+        "url": "/downloads/Chronosity_0.1.0_aarch64.dmg",
+        "filename": "Chronosity_0.1.0_aarch64.dmg"
+      },
+      "alternatives": []
+    },
+    "macos-x64": {
+      "label": "macOS",
+      "arch": "Intel",
+      "minOs": "macOS 10.15+",
+      "primary": {
+        "label": "Disk image (.dmg)",
+        "url": "/downloads/Chronosity_0.1.0_x64.dmg",
+        "filename": "Chronosity_0.1.0_x64.dmg"
+      },
+      "alternatives": []
+    },
+    "linux-x64": {
+      "label": "Linux",
+      "arch": "64-bit",
+      "minOs": "Most modern distros",
+      "primary": {
+        "label": "AppImage",
+        "url": "/downloads/chronosity_0.1.0_amd64.AppImage",
+        "filename": "chronosity_0.1.0_amd64.AppImage"
+      },
+      "alternatives": [
+        {
+          "label": "Debian package (.deb)",
+          "url": "/downloads/chronosity_0.1.0_amd64.deb",
+          "filename": "chronosity_0.1.0_amd64.deb"
+        }
+      ]
+    }
+  }
+}

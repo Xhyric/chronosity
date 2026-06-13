@@ -1,0 +1,15 @@
+# Place built installers here before deploying the website.
+#
+# After running `npm run app:build` in the repo root, copy artifacts from:
+#   src-tauri/target/release/bundle/
+#
+# Typical filenames (adjust version as needed):
+#   nsis/Chronosity_0.1.0_x64-setup.exe
+#   msi/Chronosity_0.1.0_x64_en-US.msi
+#   dmg/Chronosity_0.1.0_universal.dmg
+#   appimage/chronosity_0.1.0_amd64.AppImage
+#   deb/chronosity_0.1.0_amd64.deb
+#
+# Or run from repo root:  npm run website:sync-downloads
+#
+# Update public/downloads/manifest.json if filenames change.
