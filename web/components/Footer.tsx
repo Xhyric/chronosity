@@ -50,15 +50,16 @@ export function Footer() {
             links={[
               { label: "Features", href: "/#features" },
               { label: "Pricing", href: "/pricing" },
+              { label: "Affiliate", href: "/affiliate" },
               { label: "FAQ", href: "/faq" },
-              { label: "Download", href: "/pricing" },
+              { label: "Download", href: "/account" },
             ]}
           />
           <FooterGroup
             title="Account"
             links={[
               { label: "My License", href: "/account" },
-              { label: "Affiliate Program", href: "/account#affiliate" },
+              { label: "Affiliate Dashboard", href: "/account#affiliate" },
             ]}
           />
           <FooterGroup

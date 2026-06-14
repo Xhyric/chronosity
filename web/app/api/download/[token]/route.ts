@@ -20,7 +20,10 @@ export async function GET(req: Request, { params }: Props) {
   const url = PLATFORM_URLS[platform];
 
   if (!url) {
-    return new Response("Platform not yet available", { status: 404 });
+    return new Response(
+      "The Windows installer is not published yet. Check back soon or contact hello@chronosity.com.",
+      { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } }
+    );
   }
 
   return Response.redirect(url, 302);

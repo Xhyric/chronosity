@@ -1,4 +1,5 @@
 import { verifyDownloadToken } from "@/lib/license";
+import { HardNavLink } from "@/components/HardNavLink";
 import { Download, Monitor, Apple, Terminal } from "lucide-react";
 import type { Metadata } from "next";
 
@@ -36,20 +37,22 @@ export default async function DownloadPage({ params }: Props) {
     );
   }
 
+  const encodedToken = encodeURIComponent(token);
+
   const installers = [
     {
       platform: "windows-x64-setup",
       icon: Monitor,
       label: "Windows",
       sublabel: "NSIS installer (.exe) — recommended",
-      available: true,
+      available: !!process.env.DOWNLOAD_URL_WINDOWS_SETUP,
     },
     {
       platform: "windows-x64-msi",
       icon: Monitor,
       label: "Windows MSI",
       sublabel: "WiX installer (.msi) — for enterprise/group policy",
-      available: true,
+      available: !!process.env.DOWNLOAD_URL_WINDOWS_MSI,
     },
     {
       platform: "macos",
@@ -128,8 +131,8 @@ export default async function DownloadPage({ params }: Props) {
               </div>
             </div>
             {available ? (
-              <a
-                href={`/api/download/${token}?platform=${platform}`}
+              <HardNavLink
+                href={`/api/download/${encodedToken}?platform=${platform}`}
                 style={{
                   background: "var(--color-primary)",
                   color: "hsl(222,47%,8%)",
@@ -142,11 +145,12 @@ export default async function DownloadPage({ params }: Props) {
                   display: "inline-flex",
                   alignItems: "center",
                   gap: 6,
+                  cursor: "pointer",
                 }}
               >
                 <Download size={14} />
                 Download
-              </a>
+              </HardNavLink>
             ) : (
               <span
                 style={{
@@ -158,7 +162,7 @@ export default async function DownloadPage({ params }: Props) {
                   flexShrink: 0,
                 }}
               >
-                Coming soon
+                {platform.startsWith("windows") ? "Not published yet" : "Coming soon"}
               </span>
             )}
           </div>

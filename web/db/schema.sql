@@ -63,3 +63,17 @@ CREATE TABLE IF NOT EXISTS activations (
   device_fingerprint TEXT,
   activated_at       TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+-- Site owner admin (single row, id=1). Created once via /admin setup.
+CREATE TABLE IF NOT EXISTS site_admin (
+  id         INTEGER PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+  email      TEXT NOT NULL UNIQUE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- Short-lived magic-link tokens for admin sign-in
+CREATE TABLE IF NOT EXISTS admin_login_tokens (
+  token      TEXT PRIMARY KEY,
+  expires_at TIMESTAMPTZ NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);

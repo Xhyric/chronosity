@@ -79,7 +79,7 @@ export function AffiliateSection() {
           ))}
         </div>
 
-        <div style={{ textAlign: "center", marginTop: 40 }}>
+        <div style={{ textAlign: "center", marginTop: 40, display: "flex", flexDirection: "column", gap: 12, alignItems: "center" }}>
           <a
             href="/account"
             style={{
@@ -93,6 +93,16 @@ export function AffiliateSection() {
             }}
           >
             Get your referral link after purchase <ArrowRight size={14} />
+          </a>
+          <a
+            href="/affiliate"
+            style={{
+              color: "var(--color-text-muted)",
+              fontSize: 13,
+              textDecoration: "none",
+            }}
+          >
+            Learn more about the affiliate program →
           </a>
         </div>
       </div>

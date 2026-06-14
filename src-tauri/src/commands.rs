@@ -487,6 +487,8 @@ pub fn get_license_status(state: State<AppState>) -> AppResult<LicenseStatus> {
     })
 }
 
+#[tauri::command]
+pub fn list_folder_members(
     state: State<AppState>,
     sync_root_id: i64,
 ) -> AppResult<Vec<String>> {

@@ -3,6 +3,8 @@
 import { Check, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SectionHeader } from "./Features";
+import { ReferralBanner } from "@/components/ReferralBanner";
+import { getStoredReferral } from "@/lib/referral";
 
 const INCLUDES = [
   "Windows installer (macOS & Linux coming soon)",
@@ -132,7 +134,8 @@ export function PricingSection({
             </ul>
 
             <div style={{ marginTop: 28 }}>
-              <BuyButton />
+              <ReferralBanner />
+              <BuyButton priceCents={priceCents} />
             </div>
 
             <p
@@ -152,15 +155,28 @@ export function PricingSection({
   );
 }
 
-function BuyButton() {
+function BuyButton({ priceCents }: { priceCents: number }) {
   async function handleClick() {
-    const res = await fetch("/api/checkout", { method: "POST", body: JSON.stringify({}) });
+    const ref = getStoredReferral();
+    const res = await fetch("/api/checkout", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(ref ? { ref } : {}),
+    });
+    const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      alert("Something went wrong. Please try again.");
+      alert(
+        typeof data.error === "string"
+          ? data.error
+          : "Something went wrong. Please try again."
+      );
       return;
     }
-    const { url } = await res.json();
-    window.location.href = url;
+    if (typeof data.url !== "string" || !data.url) {
+      alert("Checkout did not return a payment URL. Please try again.");
+      return;
+    }
+    window.location.href = data.url;
   }
   return (
     <Button
@@ -168,7 +184,7 @@ function BuyButton() {
       style={{ width: "100%" }}
       onClick={handleClick}
     >
-      Buy Lifetime Access — $10
+      Buy Lifetime Access — ${priceCents / 100}
     </Button>
   );
 }

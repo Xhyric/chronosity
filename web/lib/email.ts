@@ -19,7 +19,7 @@ export async function sendLicenseEmail(
   licenseKey: string,
   downloadToken: string
 ) {
-  const downloadUrl = `${APP_URL}/download/${downloadToken}`;
+  const downloadUrl = `${APP_URL}/download/${encodeURIComponent(downloadToken)}`;
   await getResend().emails.send({
     from: FROM,
     to,
@@ -59,6 +59,37 @@ export async function sendLicenseEmail(
     <p style="color:#4a5568;font-size:12px">
       You also have a 50% affiliate link waiting at your account page.
       Share it and earn half of every sale you refer — forever.
+    </p>
+  </div>
+</body>
+</html>
+    `.trim(),
+  });
+}
+
+export async function sendAdminLoginEmail(to: string, loginUrl: string) {
+  await getResend().emails.send({
+    from: FROM,
+    to,
+    subject: "Sign in to Chronosity admin",
+    html: `
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"></head>
+<body style="background:#0f1117;color:#e8eaf0;font-family:Inter,sans-serif;max-width:560px;margin:0 auto;padding:40px 20px">
+  <div style="text-align:center;margin-bottom:32px">
+    <h1 style="color:#28c9f0;font-size:28px;margin:0">Chronosity Admin</h1>
+  </div>
+  <div style="background:#161c2a;border:1px solid #2a3448;border-radius:12px;padding:32px">
+    <h2 style="color:#e8eaf0;margin:0 0 16px">Sign in to your dashboard</h2>
+    <p style="color:#8a9bb0;margin:0 0 24px">
+      Click the button below to open the admin dashboard. This link expires in 15 minutes.
+    </p>
+    <a href="${loginUrl}" style="display:block;background:#28c9f0;color:#0a0f1a;text-align:center;padding:14px 24px;border-radius:8px;font-weight:700;font-size:16px;text-decoration:none;margin-bottom:24px">
+      Sign in to admin
+    </a>
+    <p style="color:#8a9bb0;font-size:13px;margin:0">
+      If you didn't request this, you can ignore this email.
     </p>
   </div>
 </body>

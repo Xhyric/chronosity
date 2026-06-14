@@ -3,6 +3,7 @@ import { getStripe } from "@/lib/stripe";
 import { getSql } from "@/lib/db";
 import { generateLicenseKey, generateDownloadToken } from "@/lib/license";
 import { sendLicenseEmail } from "@/lib/email";
+import { payoutReferral } from "@/lib/affiliate-payout";
 import { randomBytes } from "node:crypto";
 
 // Required for raw body access (Stripe signature verification)
@@ -35,7 +36,6 @@ export async function POST(req: Request) {
 
 async function handlePurchase(session: Stripe.Checkout.Session) {
   const sql = getSql();
-  const stripe = getStripe();
   const email = session.customer_details?.email;
   if (!email) {
     console.error("No email on session", session.id);
@@ -87,9 +87,10 @@ async function handlePurchase(session: Stripe.Checkout.Session) {
 
   // Attribute affiliate commission if referral code is present
   if (ref) {
-    const [affiliate] =
-      await sql`SELECT id FROM affiliates WHERE referral_code = ${ref}`;
-    if (affiliate && affiliate.id !== customer.id) {
+    const [affiliate] = await sql`
+      SELECT id, customer_id FROM affiliates WHERE referral_code = ${ref}
+    `;
+    if (affiliate && affiliate.customer_id !== customer.id) {
       const commission = Math.floor(amountCents * 0.5);
       await sql`
         INSERT INTO referrals (affiliate_id, purchase_id, commission_cents)
@@ -99,26 +100,17 @@ async function handlePurchase(session: Stripe.Checkout.Session) {
         UPDATE affiliates SET total_earned_cents = total_earned_cents + ${commission}
         WHERE id = ${affiliate.id}
       `;
-      // Transfer via Stripe Connect if affiliate has an active account
       const [aff] = await sql`
         SELECT stripe_connect_account_id, connect_status
         FROM affiliates WHERE id = ${affiliate.id}
       `;
       if (aff?.connect_status === "active" && aff.stripe_connect_account_id) {
-        try {
-          await stripe.transfers.create({
-            amount: commission,
-            currency: "usd",
-            destination: aff.stripe_connect_account_id,
-            transfer_group: `purchase_${purchase.id}`,
-          });
-          await sql`
-            UPDATE referrals SET payout_status = 'paid'
-            WHERE affiliate_id = ${affiliate.id} AND purchase_id = ${purchase.id}
-          `;
-        } catch (err) {
-          console.error("Stripe Connect transfer failed:", err);
-        }
+        await payoutReferral(
+          affiliate.id,
+          purchase.id,
+          commission,
+          aff.stripe_connect_account_id
+        );
       }
     }
   }
