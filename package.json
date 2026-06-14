@@ -14,8 +14,7 @@
     "web:dev": "npm run dev --prefix web",
     "web:build": "npm run build --prefix web",
     "web:start": "npm run start --prefix web",
-    "website:sync-downloads": "node scripts/sync-downloads.mjs",
-    "release:website": "node scripts/release-website.mjs"
+    "sync-downloads": "node scripts/sync-downloads.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.62.7",

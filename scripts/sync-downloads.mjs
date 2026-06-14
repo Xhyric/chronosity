@@ -5,7 +5,7 @@
  *
  * Usage (from repo root):
  *   npm run app:build
- *   npm run website:sync-downloads
+ *   npm run sync-downloads
  *
  * The script lists found installer files. Upload them to your GitHub Release,
  * then update DOWNLOAD_URL_WINDOWS_SETUP and DOWNLOAD_URL_WINDOWS_MSI in
