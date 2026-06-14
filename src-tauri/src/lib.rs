@@ -64,6 +64,8 @@ pub fn run() {
             commands::save_settings,
             commands::list_folder_members,
             commands::set_folder_member,
+            commands::activate_license,
+            commands::get_license_status,
         ])
         .run(tauri::generate_context!())
         .expect("error while running Chronosity");

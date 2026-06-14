@@ -5,6 +5,7 @@ import { DevicesView } from "@/views/DevicesView";
 import { ActivityView } from "@/views/ActivityView";
 import { SettingsView } from "@/views/SettingsView";
 import { ConnectionGuideView } from "@/views/ConnectionGuideView";
+import LicenseView from "@/views/LicenseView";
 import { useSyncEvents } from "@/hooks/useSyncEvents";
 
 export default function App() {
@@ -20,6 +21,7 @@ export default function App() {
         {view === "activity" && <ActivityView />}
         {view === "settings" && <SettingsView />}
         {view === "guide" && <ConnectionGuideView />}
+        {view === "license" && <LicenseView />}
       </main>
     </div>
   );

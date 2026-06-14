@@ -11,9 +11,9 @@
     "tauri": "tauri",
     "app": "tauri dev",
     "app:build": "tauri build",
-    "website": "npm run dev --prefix website",
-    "website:build": "npm run build --prefix website",
-    "website:preview": "npm run preview --prefix website",
+    "web:dev": "npm run dev --prefix web",
+    "web:build": "npm run build --prefix web",
+    "web:start": "npm run start --prefix web",
     "website:sync-downloads": "node scripts/sync-downloads.mjs",
     "release:website": "node scripts/release-website.mjs"
   },

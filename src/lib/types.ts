@@ -84,3 +84,9 @@ export interface Settings {
   excludedGlobs: string[];
   bandwidthLimitKbps: number;
 }
+
+export interface LicenseStatus {
+  activated: boolean;
+  key: string | null;
+  activatedAtMs: number | null;
+}

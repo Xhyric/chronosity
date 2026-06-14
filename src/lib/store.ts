@@ -5,7 +5,8 @@ export type ViewId =
   | "devices"
   | "activity"
   | "settings"
-  | "guide";
+  | "guide"
+  | "license";
 export type ViewMode = "list" | "grid";
 
 interface AppState {

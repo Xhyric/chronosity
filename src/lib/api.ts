@@ -6,6 +6,7 @@ import type {
   DirListing,
   FileMeta,
   IdentityInfo,
+  LicenseStatus,
   Settings,
   SyncRoot,
   SyncStats,
@@ -98,4 +99,12 @@ export async function setFolderMember(
   member: boolean
 ): Promise<void> {
   return invoke("set_folder_member", { syncRootId, deviceId, member });
+}
+
+export async function activateLicense(licenseKey: string): Promise<void> {
+  return invoke("activate_license", { licenseKey });
+}
+
+export async function getLicenseStatus(): Promise<LicenseStatus> {
+  return invoke("get_license_status");
 }

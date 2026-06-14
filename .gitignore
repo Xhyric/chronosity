@@ -5,6 +5,7 @@ node_modules/
 dist/
 dist-ssr/
 website/dist/
+web/.next/
 *.tsbuildinfo
 *.local
 
@@ -26,3 +27,10 @@ Thumbs.db
 
 # Local app data (should never be committed)
 .chronosity/
+
+# Old Vite website (replaced by web/) — delete folder manually if node_modules locked
+website/
+
+# Web env (never commit secrets)
+web/.env.local
+web/.env.production.local

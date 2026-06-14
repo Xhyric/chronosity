@@ -8,6 +8,7 @@ import {
   Plus,
   HardDrive,
   Waves,
+  KeyRound,
 } from "lucide-react";
 import { listSyncRoots, listDevices, pickFolder, addSyncRoot } from "@/lib/api";
 import { useAppStore, type ViewId } from "@/lib/store";
@@ -21,6 +22,7 @@ const NAV: { id: ViewId; label: string; icon: typeof FolderTree }[] = [
   { id: "activity", label: "Activity", icon: Activity },
   { id: "settings", label: "Settings", icon: Settings },
   { id: "guide", label: "Connection Guide", icon: BookOpen },
+  { id: "license", label: "License", icon: KeyRound },
 ];
 
 export function Sidebar() {

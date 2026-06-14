@@ -1,10 +1,15 @@
 #!/usr/bin/env node
 /**
- * Copy Tauri release artifacts into website/public/downloads for hosting.
+ * Print the Tauri bundle artifact paths so you can upload them to a
+ * GitHub Release. Use this after `npm run app:build`.
  *
  * Usage (from repo root):
  *   npm run app:build
  *   npm run website:sync-downloads
+ *
+ * The script lists found installer files. Upload them to your GitHub Release,
+ * then update DOWNLOAD_URL_WINDOWS_SETUP and DOWNLOAD_URL_WINDOWS_MSI in
+ * your Vercel environment variables.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -19,19 +24,7 @@ const BUNDLE_CANDIDATES = [
     : null,
 ].filter(Boolean);
 
-const dest = path.join(root, "website", "public", "downloads");
-
 const SUBDIRS = ["nsis", "msi", "dmg", "appimage", "deb"];
-
-function ensureDir(p) {
-  fs.mkdirSync(p, { recursive: true });
-}
-
-function copyFile(src, name) {
-  const target = path.join(dest, name);
-  fs.copyFileSync(src, target);
-  console.log(`  copied ${name}`);
-}
 
 function main() {
   const bundleRoot = BUNDLE_CANDIDATES.find((p) => fs.existsSync(p));
@@ -41,30 +34,32 @@ function main() {
     console.error('\nRun "npm run app:build" first (or scripts\\build-windows.bat on Windows).');
     process.exit(1);
   }
-  console.log(`Using bundle: ${bundleRoot}`);
+  console.log(`Bundle found: ${bundleRoot}\n`);
+  console.log("Installer files ready to upload to GitHub Releases:");
 
-  ensureDir(dest);
-  let copied = 0;
-
+  let found = 0;
   for (const sub of SUBDIRS) {
     const dir = path.join(bundleRoot, sub);
     if (!fs.existsSync(dir)) continue;
     for (const file of fs.readdirSync(dir)) {
       const full = path.join(dir, file);
       if (!fs.statSync(full).isFile()) continue;
-      copyFile(full, file);
-      copied++;
+      console.log(`  ${full}`);
+      found++;
     }
   }
 
-  if (copied === 0) {
-    console.warn("No installer files found under bundle/. Nothing copied.");
-    console.warn("Expected subfolders: nsis, msi, dmg, appimage, deb");
+  if (found === 0) {
+    console.warn("No installer files found. Expected subfolders: nsis, msi, dmg, appimage, deb");
     process.exit(1);
   }
 
-  console.log(`\nDone — ${copied} file(s) in website/public/downloads/`);
-  console.log("Verify filenames match website/public/downloads/manifest.json");
+  console.log(`\nNext steps:`);
+  console.log("  1. Create a GitHub Release for the new version.");
+  console.log("  2. Upload the files listed above as release assets.");
+  console.log("  3. Copy the download URLs for the .exe and .msi files.");
+  console.log("  4. Update DOWNLOAD_URL_WINDOWS_SETUP and DOWNLOAD_URL_WINDOWS_MSI");
+  console.log("     in your Vercel project environment variables.");
 }
 
 main();

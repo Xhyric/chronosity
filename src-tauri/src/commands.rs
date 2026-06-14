@@ -414,8 +414,79 @@ pub fn save_settings(
     Ok(())
 }
 
+// ─── License activation (Phase 6) ─────────────────────────────────────────
+
 #[tauri::command]
-pub fn list_folder_members(
+pub async fn activate_license(
+    state: State<'_, AppState>,
+    license_key: String,
+) -> AppResult<()> {
+    let api_url = std::env::var("CHRONOSITY_API_URL")
+        .unwrap_or_else(|_| "https://chronosity.com".to_string());
+
+    let device_id = state.device_id.clone();
+    let client = reqwest::Client::builder()
+        .timeout(std::time::Duration::from_secs(10))
+        .build()
+        .map_err(|e| AppError::msg(&e.to_string()))?;
+
+    let resp = client
+        .post(format!("{api_url}/api/license/activate"))
+        .json(&serde_json::json!({
+            "key": license_key.trim().to_uppercase(),
+            "deviceFingerprint": device_id,
+        }))
+        .send()
+        .await
+        .map_err(|e| AppError::msg(&format!("Network error: {}", e)))?;
+
+    if !resp.status().is_success() {
+        let msg = resp.text().await.unwrap_or_default();
+        return Err(AppError::msg(&format!("Invalid license key: {}", msg)));
+    }
+
+    let key = license_key.trim().to_uppercase();
+    let conn = state.db.conn.lock().unwrap();
+    conn.execute(
+        "INSERT OR REPLACE INTO meta (key, value) VALUES ('license_key', ?1)",
+        [&key],
+    )?;
+    conn.execute(
+        "INSERT OR REPLACE INTO meta (key, value) VALUES ('license_activated_at', ?1)",
+        [&crate::util::now_ms().to_string()],
+    )?;
+    Ok(())
+}
+
+#[derive(serde::Serialize)]
+pub struct LicenseStatus {
+    pub activated: bool,
+    pub key: Option<String>,
+    pub activated_at_ms: Option<i64>,
+}
+
+#[tauri::command]
+pub fn get_license_status(state: State<AppState>) -> AppResult<LicenseStatus> {
+    let conn = state.db.conn.lock().unwrap();
+    let key: Option<String> = conn
+        .query_row("SELECT value FROM meta WHERE key = 'license_key'", [], |r| {
+            r.get(0)
+        })
+        .optional()?;
+    let at: Option<String> = conn
+        .query_row(
+            "SELECT value FROM meta WHERE key = 'license_activated_at'",
+            [],
+            |r| r.get(0),
+        )
+        .optional()?;
+    Ok(LicenseStatus {
+        activated: key.is_some(),
+        activated_at_ms: at.as_deref().and_then(|s| s.parse().ok()),
+        key,
+    })
+}
+
     state: State<AppState>,
     sync_root_id: i64,
 ) -> AppResult<Vec<String>> {
